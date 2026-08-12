@@ -15,3 +15,6 @@ hyperexecute
 hyperexecuteupdate
 hyperexecute-cli-*
 .vscode/
+.env.local
+hyperexecute-run.log
+hyperexecute-run-task1.log

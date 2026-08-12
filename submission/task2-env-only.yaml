@@ -1,0 +1,34 @@
+---
+# Diagnostic config: runs ONLY Test_5_Env, to isolate the "skipped" status seen
+# in the full run and to capture clean Task 2 evidence.
+version: 0.1
+runson: win
+
+autosplit: true
+concurrency: 1
+
+runtime:
+  language: java
+  version: 11
+
+env:
+  ENVIRONMENT: staging
+
+cacheKey: '{{ checksum "pom.xml" }}'
+cacheDirectories:
+  - .m2
+
+pre:
+  - echo "[pre-step] ENVIRONMENT = $env:ENVIRONMENT"
+  - mvn -Dmaven.repo.local=./.m2 dependency:resolve
+
+testDiscovery:
+  type: raw
+  mode: remote
+  command: grep 'test name' xml/testng_win_env.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\x3e//g'
+
+testRunnerCommand: mvn test `-Dplatname=win_env `-Dmaven.repo.local=./.m2 dependency:resolve `-DselectedTests=$test
+
+retryOnFailure: false
+
+jobLabel: [selenium-testng, win, diagnostic, env-only]

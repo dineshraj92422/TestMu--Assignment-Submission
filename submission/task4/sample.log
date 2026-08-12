@@ -1,0 +1,9 @@
+2026-08-12T10:31:02Z Test_1 PASS staging chrome 12.4s
+2026-08-12T10:31:19Z Test_2 PASS staging firefox 15.1s
+2026-08-12T10:31:44Z Test_3 FAIL staging edge 9.7s AssertionError remaining-count mismatch
+2026-08-12T10:32:01Z Test_4 PASS staging edge 11.2s
+2026-08-12T10:32:10Z Test_5_Env PASS staging none 0.3s ENVIRONMENT=staging
+2026-08-12T10:32:14Z Test_6_Retry FAIL staging none 0.2s AssertionError expected [expected-value] but found [actual-value]
+2026-08-12T10:32:40Z Test_6_Retry FAIL staging none 0.2s ERROR retry attempt 1 of 2 failed
+2026-08-12T10:33:05Z Test_6_Retry FAIL staging none 0.2s ERROR retry attempt 2 of 2 failed
+2026-08-12T10:33:07Z JOB_SUMMARY INFO staging - 4 passed 2 failed

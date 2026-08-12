@@ -1,0 +1,34 @@
+### 1. grep - lines containing FAIL or ERROR
+$ grep -E 'FAIL|ERROR' sample.log
+2026-08-12T10:31:44Z Test_3 FAIL staging edge 9.7s AssertionError remaining-count mismatch
+2026-08-12T10:32:14Z Test_6_Retry FAIL staging none 0.2s AssertionError expected [expected-value] but found [actual-value]
+2026-08-12T10:32:40Z Test_6_Retry FAIL staging none 0.2s ERROR retry attempt 1 of 2 failed
+2026-08-12T10:33:05Z Test_6_Retry FAIL staging none 0.2s ERROR retry attempt 2 of 2 failed
+
+### 2. awk - print the second column
+$ awk '{print $2}' sample.log
+Test_1
+Test_2
+Test_3
+Test_4
+Test_5_Env
+Test_6_Retry
+Test_6_Retry
+Test_6_Retry
+JOB_SUMMARY
+
+### 3. sed - replace staging with production
+$ sed 's/staging/production/g' sample.log | head -3
+2026-08-12T10:31:02Z Test_1 PASS production chrome 12.4s
+2026-08-12T10:31:19Z Test_2 PASS production firefox 15.1s
+2026-08-12T10:31:44Z Test_3 FAIL production edge 9.7s AssertionError remaining-count mismatch
+
+### 4a. pipe - names of every test that failed
+$ grep 'FAIL' sample.log | awk '{print $2}' | sort -u
+Test_3
+Test_6_Retry
+
+### 4b. pipe - failure counts per test, most frequent first
+$ grep -E 'FAIL|ERROR' sample.log | awk '{print $2}' | sort | uniq -c | sort -rn
+   3 Test_6_Retry
+   1 Test_3

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<!--
+  Diagnostic suite: Test_5_Env on its own.
+  Used to isolate why Test_5_Env reported "skipped" in the full run - with no other
+  scenario in the job, nothing else can influence its scheduling.
+-->
+<suite name="Windows: env var check" thread-count="1" parallel="methods">
+	<test name="Test_5_Env">
+			<parameter name="browser" value="Chrome"/>
+			<parameter name="version" value="latest"/>
+			<parameter name="platform" value="Windows 10"/>
+			<parameter name="resolution" value="1024x768"/>
+			<classes>
+				<class name="Test5" />
+			</classes>
+	</test>
+</suite>

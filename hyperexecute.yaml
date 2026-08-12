@@ -1,0 +1,46 @@
+---
+version: 0.1
+runson: win
+
+autosplit: true
+# Was `conCurrency: 1` - wrong casing, so the key was ignored entirely.
+# Lower this to match the parallel-session limit on your LambdaTest plan.
+concurrency: 4
+
+# Was missing. Pins the JDK on the VM to match maven.compiler.source/target 11 in pom.xml.
+runtime:
+  language: java
+  version: 11
+
+# Was `env: TOKEN: <value>` on one line, which is not valid YAML.
+# `env` must be a mapping block.
+env:
+  ENVIRONMENT: staging   # Task 2
+  TOKEN: ${TOKEN}        # see README - never commit a real token
+
+# Was missing. Caches the Maven repo between runs, keyed on pom.xml, which is
+# what makes resolving into ./.m2 worthwhile.
+cacheKey: '{{ checksum "pom.xml" }}'
+cacheDirectories:
+  - .m2
+
+pre:
+  # Task 2 - pre steps run in PowerShell on a Windows VM, so it is $env:NAME here, not $NAME.
+  - echo "[pre-step] ENVIRONMENT = $env:ENVIRONMENT"
+  # Was `mvn dependency:resolve` - resolved into the default ~/.m2 while the test
+  # runner reads ./.m2, so the warm-up was thrown away.
+  - mvn -Dmaven.repo.local=./.m2 dependency:resolve
+
+testDiscovery:
+  type: raw
+  # Was `mode: dynamic`, which the docs list as deprecated in favour of `remote`.
+  mode: remote
+  command: grep 'test name' xml/testng_win.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\x3e//g'
+
+testRunnerCommand: mvn test `-Dplatname=win `-Dmaven.repo.local=./.m2 dependency:resolve `-DselectedTests=$test
+
+# Task 3 - was indented by one space, which made the whole file unparseable.
+retryOnFailure: true
+maxRetries: 2
+
+jobLabel: [selenium-testng, win, v1, autosplit]

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<!--
+  Task 1 suite: the four original sample tests only.
+
+  Task 1 asks for evidence of a job running *successfully*, so this suite deliberately
+  excludes Test_6_Retry (which fails by design for Task 3) and Test_5_Env (which asserts
+  on the ENVIRONMENT variable added in Task 2). Pair it with submission/task1-fixed-only.yaml
+  to get a fully green job that proves the YAML fixes on their own.
+-->
+<suite name="Windows: TestNG Execution using HyperExecute (Task 1)"  thread-count="1" parallel="methods">
+	<listeners>
+		<listener class-name="org.uncommons.reportng.HTMLReporter"/>
+		<listener class-name="org.uncommons.reportng.JUnitXMLReporter"/>
+	</listeners>
+
+	<test name="Test_1">
+			<parameter name="browser" value="Chrome"/>
+			<parameter name="version" value="latest"/>
+			<parameter name="platform" value="Windows 10"/>
+			<parameter name="resolution" value="1024x768"/>
+			<classes>
+				<class name="Test1" />
+			</classes>
+	</test>
+	<test name="Test_2">
+			<parameter name="browser" value="Firefox"/>
+			<parameter name="version" value="latest"/>
+			<parameter name="platform" value="Windows 10"/>
+			<parameter name="resolution" value="1024x768"/>
+			<classes>
+				<class name="Test2" />
+			</classes>
+	</test>
+	<test name="Test_3">
+			<parameter name="browser" value="MicrosoftEdge"/>
+			<parameter name="version" value="latest"/>
+			<parameter name="platform" value="Windows 10"/>
+			<parameter name="resolution" value="1024x768"/>
+			<classes>
+				<class name="Test3" />
+			</classes>
+	</test>
+	<test name="Test_4">
+			<parameter name="browser" value="MicrosoftEdge"/>
+			<parameter name="version" value="latest"/>
+			<parameter name="platform" value="Windows 10"/>
+			<parameter name="resolution" value="1024x768"/>
+			<classes>
+				<class name="Test4" />
+			</classes>
+	</test>
+</suite>

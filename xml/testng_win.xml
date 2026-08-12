@@ -42,4 +42,22 @@
 				<class name="Test4" />
 			</classes>
 	</test>
+	<test name="Test_5_Env">
+			<parameter name="browser" value="Chrome"/>
+			<parameter name="version" value="latest"/>
+			<parameter name="platform" value="Windows 10"/>
+			<parameter name="resolution" value="1024x768"/>
+			<classes>
+				<class name="Test5" />
+			</classes>
+	</test>
+	<test name="Test_6_Retry">
+			<parameter name="browser" value="Chrome"/>
+			<parameter name="version" value="latest"/>
+			<parameter name="platform" value="Windows 10"/>
+			<parameter name="resolution" value="1024x768"/>
+			<classes>
+				<class name="Test6" />
+			</classes>
+	</test>
 </suite>
